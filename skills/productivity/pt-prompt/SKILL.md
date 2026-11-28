@@ -68,7 +68,9 @@ Transform vague Portuguese into specific English:
 | "sem backend" | scope? | "no API calls, all data in localStorage" |
 | "refatora" | reduce what? | "extract functions", "reduce nesting", "improve naming", "split by concern" |
 
-### 4. Structure as: Purpose → Requirements → Constraints → Expected Deliverable → Edge Cases
+### 4. Structure as: Purpose → Requirements → Constraints → Expected Deliverable → Edge Cases → Response Style
+
+**Always end the prompt with a `Response Style` line.** The prompt is in English, so without it the agent answers in English. Modern models understand Portuguese well, so the English prompt is for precision, not for comprehension. The reply should still come back in pt-BR.
 
 **Example transformation:**
 
@@ -102,6 +104,8 @@ Implement a tag system for tasks with:
 - Export/import tag config?
 
 **Expected Deliverable:** Tag interface, storage adapter, UI component
+
+**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style: short sentences, active voice, one idea per sentence. Keep technical terms, code, and commands in English.
 ```
 
 > After writing this prompt, your job is done. Output it in a code block and stop.
@@ -115,7 +119,7 @@ Implement a tag system for tasks with:
 - [ ] Extracted core intent (not just literal words)
 - [ ] Marked urgency explicitly (deadline, blocking context)
 - [ ] Resolved ambiguous Portuguese expressions
-- [ ] Structured as Purpose → Requirements → Constraints → Expected Deliverable → Edge Cases
+- [ ] Structured as Purpose → Requirements → Constraints → Expected Deliverable → Edge Cases → Response Style
 - [ ] Noted assumptions/ambiguities that user should confirm
 - [ ] Did NOT implement, run, or scaffold anything
 
@@ -174,6 +178,8 @@ Create a React task list component with:
 - Does reorder trigger animation?
 
 **Expected Deliverable:** Component with drag-drop hooks, localStorage sync, test coverage
+
+**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style: short sentences, active voice, one idea per sentence. Keep technical terms, code, and commands in English.
 ```
 
 > ✅ Prompt delivered. Task complete — do not proceed to implementation.
