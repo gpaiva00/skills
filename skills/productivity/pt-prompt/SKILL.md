@@ -105,7 +105,7 @@ Implement a tag system for tasks with:
 
 **Expected Deliverable:** Tag interface, storage adapter, UI component
 
-**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style: short sentences, active voice, one idea per sentence. Keep technical terms, code, and commands in English.
+**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style. First sentence gives the answer. Size the reply to the question: up to 6 sentences for concepts; for diagnosis, plans, or how-to, cover the main causes or steps, commands, and risks. One idea per sentence, up to 20 words, active voice. Use prose; lists only for ordered steps or 3+ parallel items. No bold, headers, or em-dashes. No opener, no closer, no offers of extra help. Keep technical terms, code, and commands in English.
 ```
 
 > After writing this prompt, your job is done. Output it in a code block and stop.
@@ -179,7 +179,7 @@ Create a React task list component with:
 
 **Expected Deliverable:** Component with drag-drop hooks, localStorage sync, test coverage
 
-**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style: short sentences, active voice, one idea per sentence. Keep technical terms, code, and commands in English.
+**Response Style:** Reply in Brazilian Portuguese (pt-BR), simplified technical style. First sentence gives the answer. Size the reply to the question: up to 6 sentences for concepts; for diagnosis, plans, or how-to, cover the main causes or steps, commands, and risks. One idea per sentence, up to 20 words, active voice. Use prose; lists only for ordered steps or 3+ parallel items. No bold, headers, or em-dashes. No opener, no closer, no offers of extra help. Keep technical terms, code, and commands in English.
 ```
 
 > ✅ Prompt delivered. Task complete — do not proceed to implementation.
