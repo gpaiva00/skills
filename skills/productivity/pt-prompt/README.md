@@ -1,6 +1,6 @@
 # pt-prompt
 
-> **Deprecated.** Use [`clear-prompt`](../clear-prompt/README.md). It works in any language and writes the prompt in the language of the user, in a simplified technical style.
+> **Deprecated.** Use [`prompt`](../prompt/README.md). It works in any language and writes the prompt in the language of the user, in a simplified technical style.
 
 An AI agent skill that goes far beyond translation — it interprets colloquial Brazilian Portuguese requests, resolves ambiguities, gathers minimal project context, and structures precise English prompts that any AI agent can execute flawlessly.
 

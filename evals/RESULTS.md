@@ -46,7 +46,7 @@ Reproduced with the scripts in this folder (A and F, one run): words 347 against
 |---|---:|---:|---:|---:|
 | None | 772 | 13.8 | 5.8 | 11.8 |
 | One short sentence about style | 634 | 19.8 | 7.0 | 7.8 |
-| The full line used by `clear-prompt` | 292 | 0 | 0 | 0 |
+| The full line used by `prompt` | 292 | 0 | 0 | 0 |
 
 A short style sentence made the reply use more bold. The full line carries the same rules as the block.
 

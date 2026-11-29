@@ -1,5 +1,5 @@
 ---
-name: clear-prompt
+name: prompt
 description: Turns a colloquial request, in any language, into a clear structured prompt written in simplified technical language (Brazilian Portuguese gets PTS, English gets simplified English). Resolves ambiguities, reads up to 3 pieces of project context, and stops after delivering the prompt. Use when the user writes loosely ("ta lento", "fix that thing") and an agent needs a precise prompt to act on.
 ---
 

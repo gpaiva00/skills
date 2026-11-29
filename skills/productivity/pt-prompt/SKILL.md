@@ -1,11 +1,11 @@
 ---
-name: prompt
-description: DEPRECATED, use clear-prompt. Interprets colloquial Brazilian Portuguese requests, resolves ambiguities, gathers minimal project context (1-2 lookups), and structures precise English prompts for AI agents. Not just translation — it thinks about what the user means.
+name: pt-prompt
+description: DEPRECATED, use prompt. Interprets colloquial Brazilian Portuguese requests, resolves ambiguities, gathers minimal project context (1-2 lookups), and structures precise English prompts for AI agents. Not just translation — it thinks about what the user means.
 ---
 
 # Portuguese Prompt Interpreter
 
-> **Deprecated.** Use [`clear-prompt`](../clear-prompt/SKILL.md). It works in any language, writes the prompt in the language of the user, and uses a simplified technical style. This skill stays for people who already installed it.
+> **Deprecated.** Use [`prompt`](../prompt/SKILL.md). It works in any language, writes the prompt in the language of the user, and uses a simplified technical style. This skill stays for people who already installed it.
 
 ## Overview
 

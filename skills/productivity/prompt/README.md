@@ -1,4 +1,4 @@
-# clear-prompt
+# prompt
 
 An AI agent skill that turns a colloquial request, in any language, into one clear, structured prompt written in **simplified technical language**.
 
@@ -32,7 +32,7 @@ The last section, `Response style`, tells the agent to answer in the same simpli
 ## Install
 
 ```bash
-npx skills@latest add gpaiva00/skills --skill clear-prompt
+npx skills@latest add gpaiva00/skills --skill prompt
 ```
 
 ## Evidence
