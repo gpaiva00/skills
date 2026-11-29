@@ -1,0 +1,1 @@
+vale a pena usar useMemo nesse componente que só renderiza uma lista de 20 itens?

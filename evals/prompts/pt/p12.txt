@@ -1,0 +1,1 @@
+como estruturo um monorepo com pnpm workspaces?

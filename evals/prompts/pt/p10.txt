@@ -1,0 +1,1 @@
+preciso migrar um banco de 50GB do MySQL pro Postgres sem downtime. Qual o plano?

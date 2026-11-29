@@ -1,5 +1,7 @@
 # pt-prompt
 
+> **Deprecated.** Use [`clear-prompt`](../clear-prompt/README.md). It works in any language and writes the prompt in the language of the user, in a simplified technical style.
+
 An AI agent skill that goes far beyond translation — it interprets colloquial Brazilian Portuguese requests, resolves ambiguities, gathers minimal project context, and structures precise English prompts that any AI agent can execute flawlessly.
 
 Brazilian Portuguese prompts are often context-heavy, colloquial, and assume shared understanding. English prompts for AI agents require explicit requirements, scope, and constraints. This skill bridges that gap by **thinking** about what the user really means, not just translating words.

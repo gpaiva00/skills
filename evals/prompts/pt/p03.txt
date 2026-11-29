@@ -1,0 +1,1 @@
+meu build do next tá dando "Module not found: Can't resolve 'fs'" no client, o que pode ser?

@@ -1,0 +1,1 @@
+meu docker compose sobe mas o app não conecta no postgres, o que eu checo?

@@ -1,0 +1,7 @@
+revisa esse código:
+
+async function getUser(id) {
+  const res = await fetch('/api/users/' + id)
+  const data = res.json()
+  if (data.name) { return data }
+}

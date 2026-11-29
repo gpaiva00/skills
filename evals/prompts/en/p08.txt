@@ -1,0 +1,1 @@
+my docker compose starts but the app cannot connect to postgres. What should I check?

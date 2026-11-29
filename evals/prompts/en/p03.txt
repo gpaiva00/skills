@@ -1,0 +1,1 @@
+my next build fails with "Module not found: Can't resolve 'fs'" in the client. What could cause it?

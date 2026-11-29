@@ -1,0 +1,14 @@
+{
+ "F_adaptive": {
+  "vitorias": {
+   "variante": 16,
+   "base": 8
+  },
+  "medias": {
+   "correcao_base": 8.88,
+   "correcao_var": 8.54,
+   "clareza_base": 8.25,
+   "clareza_var": 8.88
+  }
+ }
+}
