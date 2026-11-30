@@ -50,6 +50,36 @@ Reproduced with the scripts in this folder (A and F, one run): words 347 against
 
 A short style sentence made the reply use more bold. The full line carries the same rules as the block.
 
+## Validation with `pi` and a real CLAUDE.md (OpenCode Go, `glm-5.3`)
+
+A second agent harness and a second model family. The block is a real `CLAUDE.md` in the working directory, which `pi` loads by itself. The judge is `kimi-k3`, a different family from the generator. One run per cell.
+
+| Language | Variant | Words | Bold | Headers | Table rows | Em-dashes | Judge wins (variant / baseline) | Correctness (var. / base) | Clarity (var. / base) |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| PT (12 q) | No block | 236 | 6.1 | 3.4 | 2.4 | 3.2 | n/a | n/a | n/a |
+| PT (12 q) | Block F | 141 | 0 | 0 | 0 | 0 | 11 / 13 | 8.33 / 9.29 | 9.12 / 8.96 |
+| EN (10 q) | No block | 234 | 5.7 | 1.9 | 1.1 | 3.2 | n/a | n/a | n/a |
+| EN (10 q) | English block | 142 | 0 | 0 | 0 | 0 | 10 / 10 | 8.40 / 8.65 | 9.15 / 8.90 |
+
+- **The `CLAUDE.md` channel works.** Without the block `pi` says the rule does not exist. With it, `pi` quotes the first line.
+- **The formatting effect holds on another model:** about 40% fewer words and no bold, headers, tables, or em-dashes.
+- **The cost is larger here.** In Portuguese, correctness dropped 0.96 point (8.33 against 9.29), against 0.4 on Claude. The block cuts more on `glm-5.3`. Test your own model before you ship the block to a team.
+
+### Skill `prompt` (4 requests, 2 runs, `glm-5.3`)
+
+Fixture project: `evals/fixtures/project`. Run with `python3 -I scripts/skill_pi.py` (needs `pi`).
+
+| Check | Result |
+|---|---|
+| Prompt in the language of the request | 8 of 8 |
+| Prompt delivered in a code block, with assumptions | 8 of 8 |
+| All sections present | 7 of 8 (one run left out `Context` when no context existed. The skill now says to omit it) |
+| At most 3 project lookups | 7 of 8 (one run used 4) |
+| Reply to the generated prompt in the right language, in a fresh session without the skill | 8 of 8 |
+| Reply to the generated prompt without bold | 7 of 8 (one run used bold) |
+
+Two early runs failed because of provider errors, and the harness now retries. A first version of the skill allowed 3 lookups in total, and `pi` still used 4 in some runs, so the text now says that listing a directory counts as a lookup.
+
 ## Limits
 
 - One model, one or two generations per cell, small question sets.

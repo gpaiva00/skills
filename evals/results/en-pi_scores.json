@@ -1,0 +1,28 @@
+{
+ "A_base": {
+  "palavras": 233.7,
+  "frases": 18.4,
+  "frases_gt20": 1.5,
+  "negrito": 5.7,
+  "cabecalho": 1.9,
+  "itens_lista": 8.2,
+  "linhas_tabela": 1.1,
+  "travessao": 3.2,
+  "gerundio": 0.3,
+  "modal_vago": 0.5,
+  "oferta_final": 0.2
+ },
+ "F_adaptive": {
+  "palavras": 141.8,
+  "frases": 9.8,
+  "frases_gt20": 2.6,
+  "negrito": 0,
+  "cabecalho": 0,
+  "itens_lista": 0.9,
+  "linhas_tabela": 0,
+  "travessao": 0,
+  "gerundio": 0.4,
+  "modal_vago": 0.2,
+  "oferta_final": 0.1
+ }
+}

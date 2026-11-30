@@ -15,8 +15,12 @@ prompts/{pt,en}/pNN.txt        Questions, one per file
 conditions/{pt,en}/*.md        Instruction blocks. An empty file means no block (baseline)
 scripts/run.sh                 Generate one reply:  run.sh LANG COND IDX RUN
 scripts/judge.sh               Blind judge:         judge.sh LANG COND IDX ORDER
-scripts/score.py               Formatting metrics:  python3 -I scripts/score.py LANG
-scripts/agg.py                 Judge summary:       python3 -I scripts/agg.py LANG
+scripts/run_pi.sh              Same as run.sh, with `pi` and the block as a REAL CLAUDE.md
+scripts/judge_pi.sh            Same as judge.sh, with `pi` (use a judge from another model family)
+scripts/skill_pi.py            Checks the `prompt` skill on 4 requests with `pi`
+fixtures/project/              Small project for the skill test
+scripts/score.py               Formatting metrics:  python3 -I scripts/score.py LANG [OUTDIR]
+scripts/agg.py                 Judge summary:       python3 -I scripts/agg.py LANG [OUTDIR]
 results/                       JSON results of the last run
 samples/                       Raw replies of the baseline and the chosen variant
 RESULTS.md                     Findings
@@ -39,6 +43,20 @@ python3 -I scripts/agg.py pt
 ```
 
 Replace `pt` with `en` for the English block. Raw replies go to `out/`, which Git ignores.
+
+## Run with pi (real CLAUDE.md)
+
+```bash
+npm i -g @earendil-works/pi-coding-agent
+export OPENCODE_API_KEY=...    # or configure another pi provider
+scripts/run_pi.sh pt F_adaptive 01 1
+scripts/judge_pi.sh pt F_adaptive 01 1     # needs A_base__p01__r1.md in out/pt-pi first
+python3 -I scripts/score.py pt pt-pi
+python3 -I scripts/agg.py pt pt-pi
+python3 -I scripts/skill_pi.py             # skill check
+```
+
+OpenCode Go needs a `pi` build that sends the `x-opencode-session` header. `pi` 0.73.1 does not, and 1.7.0 does.
 
 ## Method notes
 

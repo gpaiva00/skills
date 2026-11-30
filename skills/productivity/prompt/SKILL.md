@@ -37,7 +37,7 @@ Do not use when the prompt is already clear and structured.
 
 ## Step 2: Read minimal context (at most 3 lookups)
 
-Use read-only tools. Use at most 3 lookups in total. Pick from this list, in this order of value:
+Use read-only tools. Use at most 3 lookups in total. A lookup is one call to read a file, list a directory, or search. Count every call. After the third, stop looking and write the prompt. Pick from this list, in this order of value:
 
 1. The file, component, or error the user names.
 2. `CLAUDE.md` or `AGENTS.md`, for stack and rules.
@@ -45,6 +45,7 @@ Use read-only tools. Use at most 3 lookups in total. Pick from this list, in thi
 
 Rules:
 - Look up only what the prompt needs to be unambiguous. If nothing is missing, skip this step.
+- If a lookup finds nothing, do not try again with another search. Write the prompt and list the gap under Assumptions.
 - Do not browse the project, run builds, or run tests.
 - Never put secrets or personal data into the prompt.
 - Put what you found in the `Context` section as facts: names, paths, versions. Do not paste whole files.
@@ -58,7 +59,7 @@ Rules:
 
 ## Step 4: Write the prompt
 
-Use this structure. Write the labels in the language of the prompt.
+Use this structure. Write the labels in the language of the prompt. Leave out `Context` when you found no project context.
 
 | English | Português |
 |---|---|

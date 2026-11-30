@@ -1,5 +1,7 @@
 # Roteiro de validação no Mac (sessão interativa)
 
+> A versão automática deste roteiro já rodou com o `pi` (veja `RESULTS.md`, seção `pi`). Os scripts são `scripts/run_pi.sh`, `scripts/judge_pi.sh` e `scripts/skill_pi.py`. Este roteiro manual continua útil para confirmar o resultado no Claude Code.
+
 Objetivo: confirmar, numa sessão interativa real, que (1) o bloco no `CLAUDE.md` é carregado e muda as respostas e (2) a skill `prompt` gera bons prompts. Tempo estimado: 20 a 30 minutos.
 
 Os testes do container injetaram o bloco como system prompt. Aqui o bloco entra como `CLAUDE.md` de verdade, que é o uso real.
