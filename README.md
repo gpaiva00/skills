@@ -1,5 +1,7 @@
 # Skills
 
+![Skills: peça do seu jeito, receba curto e claro](assets/cover.png)
+
 Skills for AI agents. Straight from my `.claude` directory.
 
 ## Quickstart
