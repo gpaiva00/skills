@@ -1,6 +1,6 @@
 # Skills
 
-![Skills: peça do seu jeito, receba curto e claro](assets/cover.png)
+![Bloco para CLAUDE.md: respostas do agente 40% mais curtas](assets/cover.png)
 
 Skills for AI agents. Straight from my `.claude` directory.
 
