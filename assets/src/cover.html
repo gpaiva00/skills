@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>@import url(nb.css);
+body{width:1280px;height:640px;padding:44px 64px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.handle{font-family:"Bricolage Grotesque";font-weight:700;font-size:22px}.handle span{color:var(--muted);font-weight:400}
+h1{font-size:58px;line-height:1.02;margin-top:20px}
+.sub{font-size:22px;color:var(--muted);margin-top:12px;font-weight:500}
+.row{position:absolute;left:64px;right:64px;top:292px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.m{height:296px;position:relative;overflow:hidden}
+.bar0{height:46px;border-bottom:2.5px solid var(--black);background:var(--black);color:#fff;display:flex;align-items:center;gap:8px;padding:0 20px;font-family:"JetBrains Mono",monospace,"DM Sans";font-weight:600;font-size:18px}
+.bar0 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.rules{padding:16px 24px;display:flex;flex-direction:column;gap:13px}
+.rule{display:flex;align-items:center;gap:14px;font-size:23px;font-weight:600}
+.ck{width:30px;height:30px;border-radius:8px;border:2.5px solid var(--black);background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.lab{font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;padding:18px 26px 0}
+.desc{font-size:17px;color:var(--muted);padding:2px 26px 0;font-weight:500}
+.bars{position:absolute;left:26px;right:26px;top:92px;display:flex;flex-direction:column;gap:20px}
+.bl{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:18px}
+.bar{height:44px;border:2.5px solid var(--black);border-radius:10px;display:flex;align-items:center;padding-left:14px;font-family:"Bricolage Grotesque";font-weight:800;font-size:26px}
+.bar.a{width:100%;background:#fff}.bar.d{width:60%;background:var(--pink)}
+.sticker{position:absolute;right:14px;top:142px;width:130px;height:130px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--black);box-shadow:5px 5px 0 var(--black);display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:42px;transform:rotate(-8deg);letter-spacing:-.03em}
+</style>
+<div class="top"><span class="pill">bloco para CLAUDE.md</span><span class="handle">gpaiva00<span>/skills</span></span></div>
+<h1 class="disp">10 linhas no CLAUDE.md.<br>Respostas do agente <span class="hl">40% mais curtas.</span></h1>
+<div class="sub">Instruções em português técnico simplificado. Você pergunta do seu jeito.</div>
+<div class="row">
+ <div class="card m"><div class="bar0"><i style="background:#ff5f57"></i><i style="background:#ffbd2e"></i><i style="background:#28c840"></i>&nbsp; CLAUDE.md</div>
+  <div class="rules">
+   <div class="rule"><span class="ck">✓</span>A primeira frase dá a resposta</div>
+   <div class="rule"><span class="ck">✓</span>Prosa no lugar de tabela e negrito</div>
+   <div class="rule"><span class="ck">✓</span>Tamanho proporcional à pergunta</div>
+   <div class="rule"><span class="ck">✓</span>Termos técnicos em inglês</div>
+  </div></div>
+ <div class="card m"><div class="lab">Palavras por resposta</div><div class="desc">Média de 12 perguntas, antes e depois do bloco</div>
+  <div class="bars"><div class="bl">sem o bloco<div class="bar a">236</div></div><div class="bl">com o bloco<div class="bar d">141</div></div></div>
+  <div class="sticker">−40%</div></div>
+</div>
