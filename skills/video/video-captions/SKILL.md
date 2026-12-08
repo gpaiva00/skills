@@ -56,7 +56,13 @@ export const Video = () => {
 };
 ```
 
-Props: `y` (vertical center, default 1740) and `maxWords` (default 4).
+Props: `y` (vertical center, default 1740), `maxWords` (default 4) and `zones`.
+
+`zones` moves the caption by time range: `[{ fromSec, toSec, y }]`, in seconds of the final video. Use it to follow the layout:
+
+- Over a full-screen take, put the caption just below the element (for example y = 1500).
+- When a big title or element takes the bottom, move the caption above the head (y near 250).
+- Outside the zones, the caption stays at `y`. Keep short captions (1 to 3 words, `maxWords={3}`) when the video has many takes.
 
 ## Rules
 

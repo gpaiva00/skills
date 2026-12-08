@@ -80,13 +80,19 @@ const PageView: React.FC<{ page: Page; y: number }> = ({ page, y }) => {
   );
 };
 
-export const WordCaptions: React.FC<{ captions: Caption[]; y?: number; maxWords?: number }> = ({
-  captions,
-  y = 1740,
-  maxWords = 4,
-}) => {
+// zones: posição vertical por trecho (em segundos do vídeo final). Fora dos trechos vale `y`.
+// Use para subir a legenda acima do rosto ou descê-la para baixo de um take de tela cheia.
+export type CaptionZone = { fromSec: number; toSec: number; y: number };
+
+export const WordCaptions: React.FC<{
+  captions: Caption[];
+  y?: number;
+  maxWords?: number;
+  zones?: CaptionZone[];
+}> = ({ captions, y = 1740, maxWords = 4, zones = [] }) => {
   const { fps } = useVideoConfig();
   const pages = useMemo(() => paginate(captions, maxWords), [captions, maxWords]);
+  const yFor = (sec: number) => zones.find((z) => sec >= z.fromSec && sec < z.toSec)?.y ?? y;
   return (
     <AbsoluteFill>
       {pages.map((p, i) => {
@@ -96,7 +102,7 @@ export const WordCaptions: React.FC<{ captions: Caption[]; y?: number; maxWords?
         const dur = Math.max(1, Math.round(((endMs - p.startMs) / 1000) * fps));
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`Legenda: ${p.text.trim()}`}>
-            <PageView page={p} y={y} />
+            <PageView page={p} y={yFor(p.startMs / 1000)} />
           </Sequence>
         );
       })}

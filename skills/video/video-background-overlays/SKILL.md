@@ -45,12 +45,28 @@ Read the script or the phrase list and make a table before you write code:
 - One element per idea. Show concrete things: icons, cards, a picture, a short label. Use the channel style (white or yellow card, black 4 px border, hard shadow, pink or yellow highlight).
 - Full-screen takes stay useful for longer explanations. Keep them in the plan.
 
+## Edit structure (default for dynamic edits)
+
+Based on the reference reel the user approved (08/12). Keep the neo-brutalist look of the channel, copy the structure:
+
+- Real background most of the time. Swap it only when the user asks.
+- The face alternates with full-screen takes (`FullTake` in `assets/FullTake.tsx`). One element per take, centered, with a short title. A take lasts 2 to 5 s.
+- One visual change per idea, about every 3 to 4 s.
+- Overlays go in the free top third (`spotFor`), never over the face. A big title (`BigTitle`) can sit there too.
+- Some elements go behind the person: draw the original video, then the element, then the cut-out person on top. This gives depth.
+- Hook in the first 2 s, with a title or the key claim.
+- B-roll blocks of about 6 s only for feelings or stories (see `video-cut`, step 4b).
+- Captions: 1 to 3 words, position by range with `zones` (see `video-captions`). Below the element during a take.
+- Animate every entry and exit: fade plus scale in 5 to 6 frames.
+
+Layer order for this structure, from back to front: original video, elements behind the person, cut-out person, overlays on top, `FullTake` blocks, captions.
+
 ## Step 3: Build it in Remotion
 
 Copy the assets into the project:
 
 - `assets/layout.ts` to `src/layout.ts`
-- `assets/Backgrounds.tsx`, `assets/Elements.tsx`, `assets/Pop.tsx` to `src/components/`
+- `assets/Backgrounds.tsx`, `assets/Elements.tsx`, `assets/Pop.tsx`, `assets/FullTake.tsx` to `src/components/`
 - `assets/Example.tsx` is a complete real example. Read it first.
 
 Layer order, from back to front:

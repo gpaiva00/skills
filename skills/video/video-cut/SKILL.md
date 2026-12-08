@@ -65,6 +65,19 @@ python3 scripts/build_cuts.py frases.json src --pad 0.12 --maxgap 0.45
 
 Show `decupagem.md` to the user. List what was removed and why (silence, bad take, retake).
 
+## Step 4b: Plan the pacing (optional, for dynamic edits)
+
+For videos with takes and elements, add a pacing table to `decupagem.md` before editing:
+
+| Phrases | Idea | Visual | Type |
+|---|---|---|---|
+
+- Aim for one visual change per idea, about every 3 to 4 s. Do not change per phrase.
+- Types: `face` (the person alone), `overlay` (element in free space), `take` (full-screen element), `broll` (footage).
+- Open with a hook in the first 2 s: the main claim spoken to the camera, or a title. Alternate face and take. Never keep the same view for more than 5 s.
+- Use `broll` only where the speech is about a feeling or a story, not where it explains. A block of about 6 s is enough.
+- Where the user supplies no footage, mark the slot `broll: pending` and ask. Do not invent clips.
+
 ## Step 5: Use the cuts in Remotion
 
 Play every kept range in sequence. The audio comes from the same file.
