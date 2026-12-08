@@ -54,10 +54,12 @@ Based on the reference reel the user approved (08/12). Keep the neo-brutalist lo
 - One visual change per idea, about every 3 to 4 s.
 - Overlays go in the free top third (`spotFor`), never over the face. A big title (`BigTitle`) can sit there too.
 - Some elements go behind the person: draw the original video, then the element, then the cut-out person on top. This gives depth.
+- A word behind the person must stay readable: one line only, and the head covers at most one third of it. Place its base a little below the top of the head (use `faceTrack.json`). A two-line word got hidden in the ep. 1 test.
 - Hook in the first 2 s, with a title or the key claim.
 - B-roll blocks of about 6 s only for feelings or stories (see `video-cut`, step 4b).
 - Captions: 1 to 3 words, position by range with `zones` (see `video-captions`). Below the element during a take.
 - Animate every entry and exit: fade plus scale in 5 to 6 frames.
+- Inside a `FullTake`, the element must fill the frame. The channel cards are about 300 px wide, so `FullTake` scales its child by 1.6 by default (`scale` prop). Titles (`BigTitle`) never wrap.
 
 Layer order for this structure, from back to front: original video, elements behind the person, cut-out person, overlays on top, `FullTake` blocks, captions.
 
@@ -66,7 +68,8 @@ Layer order for this structure, from back to front: original video, elements beh
 Copy the assets into the project:
 
 - `assets/layout.ts` to `src/layout.ts`
-- `assets/Backgrounds.tsx`, `assets/Elements.tsx`, `assets/Pop.tsx`, `assets/FullTake.tsx` to `src/components/`
+- `assets/Backgrounds.tsx`, `assets/Elements.tsx`, `assets/Pop.tsx`, `assets/FullTake.tsx`, `assets/SmartElements.tsx` to `src/components/`
+- `SmartElements.tsx` has the pieces used most: `Smart` (element in free space), `Tile` (icon card), `BehindWord` and `WordCloud` (both go behind the person).
 - `assets/Example.tsx` is a complete real example. Read it first.
 
 Layer order, from back to front:

@@ -9,7 +9,8 @@ export const FullTake: React.FC<{
   children: React.ReactNode;
   title?: string; // título grande acima do elemento (ex.: "Loop", "Dica")
   bg?: string;
-}> = ({ children, title, bg = C.beige }) => {
+  scale?: number; // aumenta o elemento pra ocupar a tela (cards do canal têm ~300 px)
+}> = ({ children, title, bg = C.beige, scale: k = 1.6 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const inn = spring({ frame, fps, config: { damping: 14, stiffness: 160, mass: 0.7 } });
@@ -22,7 +23,7 @@ export const FullTake: React.FC<{
     <AbsoluteFill style={{ background: bg, opacity: Math.min(1, inn * 2) * out }}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${scale})` }}>
         {title ? <BigTitle>{title}</BigTitle> : null}
-        <div style={{ marginTop: title ? 40 : 0 }}>{children}</div>
+        <div style={{ marginTop: title ? 60 + 120 * (k - 1) : 0, transform: `scale(${k})` }}>{children}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -43,6 +44,7 @@ export const BigTitle: React.FC<{ children: React.ReactNode; bg?: string }> = ({
       borderRadius: 20,
       boxShadow: shadow(8),
       padding: "10px 32px",
+      whiteSpace: "nowrap",
       transform: "rotate(-2deg)",
     }}
   >
