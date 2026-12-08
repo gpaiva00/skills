@@ -1,6 +1,6 @@
 ---
 name: video-cut
-description: Logs and cuts a raw talking-head recording (decupagem). Converts the raw file to a 1080x1920 proxy, transcribes the speech offline, maps pauses, drops long silences, bad takes and retakes, and writes the cut list, word timings and a readable log for Remotion. Use when the user asks to "decupar", cut, clean up or prepare a raw vertical video for editing.
+description: Logs and cuts a raw talking-head recording (decupagem). Converts the raw file to a 1080x1920 proxy, transcribes the speech offline, maps pauses, optionally cleans the voice (noise and echo), drops long silences, bad takes and retakes, and writes the cut list, word timings and a readable log for Remotion. Use when the user asks to "decupar", cut, clean up or prepare a raw vertical video for editing.
 ---
 
 # Video Cut (decupagem)
@@ -18,6 +18,7 @@ Speech is the source of truth. The script, when there is one, is used to correct
 
 - `ffmpeg` and `ffprobe`.
 - Python 3 with network access to GitHub releases (for the speech models).
+- `uv`, for the optional voice cleanup (Step 1b).
 - A Remotion project, if the next step is editing (see the `video-captions` and `video-background-overlays` skills).
 
 ## Step 1: Make the proxy
@@ -31,6 +32,19 @@ bash scripts/proxy.sh RAW.mp4 public/bruto.mp4 20
 - The script works in 20 s chunks, so each command stays short. Use smaller chunks where commands time out.
 - Phone videos carry a rotation flag. ffmpeg applies it, so a "3840x2160" file can be vertical. Check one frame before you continue.
 - Delete the `.proxy-parts` folder after the proxy is ready.
+
+## Step 1b: Clean the voice (optional)
+
+Use it when the recording has room echo or noise, or the user asks for a studio voice. It runs DeepFilterNet on the machine, so no audio leaves it.
+
+```bash
+mv public/bruto.mp4 public/bruto-original.mp4
+bash scripts/clean_voice.sh public/bruto-original.mp4 public/bruto.mp4
+```
+
+- The script copies the video stream, replaces the audio and sets the loudness to -14 LUFS. It adds no EQ, gate or compressor.
+- The default is full noise reduction. Pass `15` as the third argument for a more natural voice.
+- You cannot hear the result. Let the user compare the original and the clean voice on the same 10 s before you render.
 
 ## Step 2: Transcribe and map pauses
 

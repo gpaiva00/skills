@@ -19,7 +19,7 @@ npx skills@latest add gpaiva00/skills
 
 ### Video
 
-- **[video-cut](/skills/video/video-cut/SKILL.md)** — Logs and cuts a raw talking-head recording (decupagem): 1080x1920 proxy, offline transcription, pause map, removal of silences and retakes, and a cut list with word timings for Remotion.
+- **[video-cut](/skills/video/video-cut/SKILL.md)** — Logs and cuts a raw talking-head recording (decupagem): 1080x1920 proxy, optional local voice cleanup, offline transcription, pause map, removal of silences and retakes, and a cut list with word timings for Remotion.
 - **[video-captions](/skills/video/video-captions/SKILL.md)** — Word-by-word captions in Remotion, in a neo-brutalist style: white card, black border, hard shadow, spoken word highlighted in pink. Position can change by time range.
 - **[video-background-overlays](/skills/video/video-background-overlays/SKILL.md)** — Dynamic edit of a talking-head video: full-screen takes, elements in free space or behind the person, optional background swap, all in sync with speech.
 
