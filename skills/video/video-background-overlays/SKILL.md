@@ -49,6 +49,7 @@ Read the script or the phrase list and make a table before you write code:
 
 Based on the reference reel the user approved (08/12). Keep the neo-brutalist look of the channel, copy the structure:
 
+- The top card never covers the face: it sits in the free top zone (`spotFor`, `top`), and the head box decides its size.
 - Real background most of the time. Swap it only when the user asks.
 - The face alternates with full-screen takes (`FullTake` in `assets/FullTake.tsx`). One element per take, centered, with a short title. A take lasts 2 to 5 s.
 - One visual change per idea, about every 3 to 4 s.
@@ -96,6 +97,8 @@ Layer order, from back to front:
 `wordAt("palavra", after, n)` returns the second when a word is spoken, in the final video. Use it for `t0`. Inside an element, time sub-parts from the same values (for example, three tiles that pop in one by one as each word is said).
 
 ## Step 4: Check and render
+
+- Save the final file in the `Vídeos prontos` folder (see `video-cut`). Read reference reels from `Referências`.
 
 - Render 6 to 8 stills at key moments, at `--scale=0.35`, and put them in one grid image. Check that no element covers the face and that the texts fit.
 - Then render the full video with `--crf=18`.
