@@ -21,6 +21,16 @@ Speech is the source of truth. The script, when there is one, is used to correct
 - `uv`, for the optional voice cleanup (Step 1b).
 - A Remotion project, if the next step is editing (see the `video-captions` and `video-background-overlays` skills).
 
+## Fixed folders on the Mac
+
+The user keeps three fixed folders on the Mac. Use them as the default places, and do not ask for a path when the file is there:
+
+- `Vídeo bruto`: input. Look for the raw recording here first.
+- `Referências`: reels the user wants to copy the structure from (see `video-background-overlays`, "Edit structure").
+- `Vídeos prontos`: output. Save the final render here, with a name like `ep01-v1.mp4`. Never overwrite an earlier version.
+
+Where the parent folder is not known, run `ls` on the home folder and on `Movies` to find them, and ask once if they are missing.
+
 ## Step 1: Make the proxy
 
 The raw file is often 4K HEVC at 60 fps and over 1 GB. Convert it to 1080x1920, 30 fps, H.264 CRF 18. This is final reel quality, so the proxy is also the edit source.
